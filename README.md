@@ -228,7 +228,7 @@ embedded, so `expand_prompt` works here too):
   "mcpServers": {
     "minimax-image": {
       "command": "uv",
-      "args": ["run", "https://raw.githubusercontent.com/StackOverBuffer/image-mcp/main/server.py"],
+      "args": ["run", "--python", "3.12", "https://raw.githubusercontent.com/StackOverBuffer/image-mcp/main/server.py"],
       "env": {
         "LITELLM_BASE_URL": "https://litellm.example.com",
         "LITELLM_API_KEY": "sk-...",
@@ -240,8 +240,12 @@ embedded, so `expand_prompt` works here too):
 }
 ```
 
-Three things differ from a local install:
+Four things differ from a local install:
 
+- **Pin the interpreter (`--python 3.12`).** A fetched script carries no
+  `.python-version`, so uv picks the newest Python - and very new ones lack
+  wheels for some dependencies (pyyaml on 3.15 needs an MSVC toolchain).
+  The `--python 3.12` in the command above avoids that.
 - **`IMAGE_OUTPUT_DIR` is optional but recommended.** Unset, images go to a
   stable temp folder (`%TMP%\image-mcp\generated`) that survives restarts -
   but the OS may clean temp folders, so set the env var for anything you

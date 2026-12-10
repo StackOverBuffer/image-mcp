@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # /// script
-# requires-python = ">=3.11"
+# requires-python = ">=3.11,<3.15"
 # dependencies = ["fastmcp>=2.11", "httpx>=0.28", "pillow>=10.0"]
 # ///
 """Image generation & editing MCP server.
